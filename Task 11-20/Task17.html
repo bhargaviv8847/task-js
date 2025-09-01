@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task-17</title>
+    <style>
+        #cardsparent{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 500px;
+            width: 500px;
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+     <div id="card-container">
+        
+     </div>
+
+    <script>
+
+        const container = document.getElementById('card-container');
+
+const cardData = [
+  {
+    title: 'Nizam',
+    image: 'https://via.placeholder.com/300x200/8B4513/FFFFFF?text=Nizam+of+Hyderabad',
+    description: 'Muslim ruler of the princely state of Hyderabad.'
+  },
+  {
+    title: 'Maharaja',
+    image: 'https://via.placeholder.com/300x200/DAA520/FFFFFF?text=Maharaja+King',
+    description: 'Great king or high-ranking Hindu ruler.'
+  },
+  {
+    title: 'Maharani',
+    image: 'https://via.placeholder.com/300x200/FF69B4/FFFFFF?text=Maharani+Queen',
+    description: 'Queen or consort of a Maharaja.'
+  }
+];
+
+cardData.forEach(card => {
+  const cardElement = document.createElement('div');
+  cardElement.style.cssText = `
+    width: 300px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 2px 2px 8px #aaa;
+    padding: 16px;
+    margin: 12px;
+    font-family: sans-serif;
+    display: inline-block;
+    vertical-align: top;
+  `;
+
+  cardElement.innerHTML = `
+    <img src="${card.image}" alt="Image of ${card.title}" style="width: 100%; border-radius: 4px;">
+    <h3 style="margin-top: 12px;">${card.title}</h3>
+    <p style="font-size: 14px; color: #333;">${card.description}</p>
+    <button style="background-color: #007bff; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer;">
+      More Info
+    </button>
+  `;
+
+  container.appendChild(cardElement);
+});
+
+
+    </script>
+</body>
+</html>

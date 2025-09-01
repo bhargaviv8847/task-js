@@ -1,0 +1,31 @@
+<!--6. display first 3 elements in an array in UI-->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Display First 3 Items</title>
+  <style>
+    ul {
+      font-family: Arial;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>First 3 Fruits:</h2>
+  <ul id="list"></ul>
+
+  <script>
+    const items = ["Apple", "Banana", "Cherry", "Date", "Elderberry"];
+    const firstThree = items.slice(0, 3);
+
+    const list = document.getElementById("list");
+    firstThree.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      list.appendChild(li);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 20 - Advanced JavaScript ES6</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+        }
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .task-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        .result {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .book-form, .animal-form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        input, select {
+            padding: 8px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            width: 200px;
+        }
+        .book-instance, .animal-instance {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Task 20 - Advanced JavaScript ES6</h1>
+    
+    <!-- Task 1 & 2: Array find operations -->
+    <div class="container">
+        <h2>Tasks 1 & 2: Array Find Operations</h2>
+        <div class="task-section">
+            <h3>Find elements greater than 20 and less than 20</h3>
+            <button onclick="findElements()">Find Elements</button>
+            <div id="findResults" class="result"></div>
+        </div>
+    </div>
+
+    <!-- Task 3: Filter by ID -->
+    <div class="container">
+        <h2>Task 3: Filter by ID</h2>
+        <div class="task-section">
+            <h3>Filter data based on random ID</h3>
+            <button onclick="filterById()">Filter by Random ID</button>
+            <div id="filterResults" class="result"></div>
+        </div>
+    </div>
+
+    <!-- Task 4: Check odd/even -->
+    <div class="container">
+        <h2>Task 4: Check Odd/Even</h2>
+        <div class="task-section">
+            <h3>Check if elements are odd or even</h3>
+            <button onclick="checkOddEven()">Check Odd/Even</button>
+            <div id="oddEvenResults" class="result"></div>
+        </div>
+    </div>
+
+    <!-- Task 5: Book Class -->
+    <div class="container">
+        <h2>Task 5: Book Class</h2>
+        <div class="book-form">
+            <h3>Create a Book Instance</h3>
+            <input type="text" id="bookTitle" placeholder="Book Title">
+            <input type="text" id="bookAuthor" placeholder="Author">
+            <select id="bookType">
+                <option value="">Select Book Type</option>
+                <option value="Fiction">Fiction</option>
+                <option value="Non-Fiction">Non-Fiction</option>
+                <option value="Science">Science</option>
+                <option value="History">History</option>
+            </select>
+            <input type="number" id="bookPages" placeholder="Number of Pages">
+            <select id="pageType">
+                <option value="">Select Page Type</option>
+                <option value="Paperback">Paperback</option>
+                <option value="Hardcover">Hardcover</option>
+                <option value="Digital">Digital</option>
+            </select>
+            <button onclick="createBook()">Create Book</button>
+        </div>
+        <div id="bookResults" class="result"></div>
+    </div>
+
+    <!-- Task 6: Animal Class -->
+    <div class="container">
+        <h2>Task 6: Animal Class</h2>
+        <div class="animal-form">
+            <h3>Create an Animal Instance</h3>
+            <input type="text" id="animalName" placeholder="Animal Name">
+            <select id="animalGender">
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+            <input type="text" id="animalDisease" placeholder="Disease (if any)">
+            <button onclick="createAnimal()">Create Animal</button>
+        </div>
+        <div id="animalResults" class="result"></div>
+    </div>
+
+    <script>
+        // Sample data arrays
+        const numbers = [15, 25, 8, 42, 17, 30, 12, 35];
+        const objects = [
+            { id: 1, name: "Object 1", value: 100 },
+            { id: 2, name: "Object 2", value: 200 },
+            { id: 3, name: "Object 3", value: 300 },
+            { id: 4, name: "Object 4", value: 400 },
+            { id: 5, name: "Object 5", value: 500 }
+        ];
+        const checkArray = [90, 89, 56, 45];
+
+        // Task 1 & 2: Find elements using array helper functions
+        const findElements = () => {
+            // Using find() method with arrow functions
+            const greaterThan20 = numbers.find(num => num > 20);
+            const lessThan20 = numbers.find(num => num < 20);
+
+            // Using some() to check if conditions exist
+            const hasGreaterThan20 = numbers.some(num => num > 20);
+            const hasLessThan20 = numbers.some(num => num < 20);
+
+            const results = `
+                <strong>Array:</strong> [${numbers.join(', ')}]<br>
+                <strong>First element > 20:</strong> ${greaterThan20 || 'None found'}<br>
+                <strong>First element < 20:</strong> ${lessThan20 || 'None found'}<br>
+                <strong>Has elements > 20:</strong> ${hasGreaterThan20}<br>
+                <strong>Has elements < 20:</strong> ${hasLessThan20}
+            `;
+            
+            document.getElementById('findResults').innerHTML = results;
+        };
+
+        // Task 3: Filter by random ID using spread operator and filter
+        const filterById = () => {
+            // Generate random ID using spread operator
+            const availableIds = [...objects.map(obj => obj.id)];
+            const randomId = availableIds[Math.floor(Math.random() * availableIds.length)];
+            
+            // Filter objects by random ID
+            const filteredObjects = objects.filter(obj => obj.id === randomId);
+            
+            // Using forEach to display results
+            let resultText = `<strong>Random ID selected:</strong> ${randomId}<br>`;
+            resultText += `<strong>Filtered objects:</strong><br>`;
+            
+            filteredObjects.forEach(obj => {
+                resultText += `- ID: ${obj.id}, Name: ${obj.name}, Value: ${obj.value}<br>`;
+            });
+            
+            document.getElementById('filterResults').innerHTML = resultText;
+        };
+
+        // Task 4: Check odd/even using map and forEach
+        const checkOddEven = () => {
+            // Using map to transform array with odd/even info
+            const oddEvenInfo = checkArray.map(num => ({
+                number: num,
+                isEven: num % 2 === 0,
+                status: num % 2 === 0 ? 'Even' : 'Odd'
+            }));
+            
+            // Using every to check if all are even
+            const allEven = checkArray.every(num => num % 2 === 0);
+            
+            let resultText = `<strong>Array:</strong> [${checkArray.join(', ')}]<br><br>`;
+            resultText += `<strong>Odd/Even Analysis:</strong><br>`;
+            
+            oddEvenInfo.forEach(item => {
+                resultText += `${item.number} is ${item.status}<br>`;
+            });
+            
+            resultText += `<br><strong>All numbers are even:</strong> ${allEven}`;
+            
+            document.getElementById('oddEvenResults').innerHTML = resultText;
+        };
+
+        // Task 5: Book Class using ES6 class syntax
+        class Book {
+            constructor(title, author, type, pages, pageType) {
+                this.title = title;
+                this.author = author;
+                this.type = type;
+                this.pages = pages;
+                this.pageType = pageType;
+            }
+
+            // Arrow function method
+            getBookInfo = () => {
+                return {
+                    title: this.title,
+                    author: this.author,
+                    type: this.type,
+                    pages: this.pages,
+                    pageType: this.pageType
+                };
+            };
+
+            // Method using template literals
+            displayInfo() {
+                return `
+                    <strong>Book Title:</strong> ${this.title}<br>
+                    <strong>Author:</strong> ${this.author}<br>
+                    <strong>Type:</strong> ${this.type}<br>
+                    <strong>Pages:</strong> ${this.pages}<br>
+                    <strong>Page Type:</strong> ${this.pageType}
+                `;
+            }
+
+            // Method to check if book is long
+            isLongBook = () => this.pages > 300;
+        }
+
+        // Create book instance
+        const createBook = () => {
+            const title = document.getElementById('bookTitle').value;
+            const author = document.getElementById('bookAuthor').value;
+            const type = document.getElementById('bookType').value;
+            const pages = parseInt(document.getElementById('bookPages').value);
+            const pageType = document.getElementById('pageType').value;
+
+            if (!title || !author || !type || !pages || !pageType) {
+                alert('Please fill all fields!');
+                return;
+            }
+
+            // Create book instance
+            const book = new Book(title, author, type, pages, pageType);
+            
+            // Using rest operator to get book info
+            const { ...bookInfo } = book.getBookInfo();
+            
+            const resultText = `
+                <div class="book-instance">
+                    <h4>Book Created Successfully!</h4>
+                    ${book.displayInfo()}<br>
+                    <strong>Is Long Book (>300 pages):</strong> ${book.isLongBook()}<br>
+                    <strong>Book Info Object:</strong> ${JSON.stringify(bookInfo, null, 2)}
+                </div>
+            `;
+            
+            document.getElementById('bookResults').innerHTML = resultText;
+        };
+
+        // Task 6: Animal Class using ES6 class syntax
+        class Animal {
+            constructor(name, gender, disease = 'None') {
+                this.name = name;
+                this.gender = gender;
+                this.disease = disease;
+            }
+
+            // Arrow function methods
+            walk = () => `${this.name} is walking`;
+            eat = () => `${this.name} is eating`;
+            climb = () => `${this.name} is climbing`;
+
+            // Method using template literals
+            getAnimalInfo() {
+                return `
+                    <strong>Name:</strong> ${this.name}<br>
+                    <strong>Gender:</strong> ${this.gender}<br>
+                    <strong>Disease:</strong> ${this.disease}
+                `;
+            }
+
+            // Method to check if animal is healthy
+            isHealthy = () => this.disease === 'None';
+        }
+
+        // Create animal instance
+        const createAnimal = () => {
+            const name = document.getElementById('animalName').value;
+            const gender = document.getElementById('animalGender').value;
+            const disease = document.getElementById('animalDisease').value || 'None';
+
+            if (!name || !gender) {
+                alert('Please fill name and gender!');
+                return;
+            }
+
+            // Create animal instance
+            const animal = new Animal(name, gender, disease);
+            
+            const resultText = `
+                <div class="animal-instance">
+                    <h4>Animal Created Successfully!</h4>
+                    ${animal.getAnimalInfo()}<br>
+                    <strong>Actions:</strong><br>
+                    - ${animal.walk()}<br>
+                    - ${animal.eat()}<br>
+                    - ${animal.climb()}<br>
+                    <strong>Is Healthy:</strong> ${animal.isHealthy()}
+                </div>
+            `;
+            
+            document.getElementById('animalResults').innerHTML = resultText;
+        };
+
+        // Initialize page with some data
+        window.onload = () => {
+            console.log('Task 20 - Advanced JavaScript ES6 loaded successfully!');
+            console.log('Available arrays:', { numbers, objects, checkArray });
+        };
+    </script>
+</body>
+</html>

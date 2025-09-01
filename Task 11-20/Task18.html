@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 18 - Form Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.3);
+        }
+        
+        .error {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .success {
+            color: #28a745;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        button[type="submit"] {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        button[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        
+        button[type="submit"]:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .file-info {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Employee Registration Form</h1>
+        
+        <form id="employeeForm" novalidate>
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name">
+                <div class="error" id="nameError">Please enter a valid name (minimum 2 characters)</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email">
+                <div class="error" id="emailError">Please enter a valid email address</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="contact">Contact Number *</label>
+                <input type="tel" id="contact" name="contact" placeholder="Enter your contact number">
+                <div class="error" id="contactError">Please enter a valid 10-digit contact number</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="age">Age *</label>
+                <input type="number" id="age" name="age" min="18" max="65" placeholder="Enter your age">
+                <div class="error" id="ageError">Please enter a valid age between 18 and 65</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="designation">Designation *</label>
+                <select id="designation" name="designation">
+                    <option value="">Select your designation</option>
+                    <option value="Software Engineer">Software Engineer</option>
+                    <option value="Senior Developer">Senior Developer</option>
+                    <option value="Team Lead">Team Lead</option>
+                    <option value="Project Manager">Project Manager</option>
+                    <option value="Business Analyst">Business Analyst</option>
+                    <option value="UI/UX Designer">UI/UX Designer</option>
+                    <option value="Data Analyst">Data Analyst</option>
+                    <option value="Other">Other</option>
+                </select>
+                <div class="error" id="designationError">Please select a designation</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="dob">Date of Birth *</label>
+                <input type="date" id="dob" name="dob">
+                <div class="error" id="dobError">Please select your date of birth</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="files">Upload Files (Multiple)</label>
+                <input type="file" id="files" name="files" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png">
+                <div class="file-info" id="fileInfo">No files selected</div>
+                <div class="error" id="filesError">Please select at least one file</div>
+            </div>
+            
+            <button type="submit" id="submitBtn">Submit Form</button>
+        </form>
+        
+        <div id="formSuccess" class="success" style="margin-top: 20px; text-align: center; font-weight: bold;"></div>
+    </div>
+
+    <script>
+        // Form elements
+        const form = document.getElementById('employeeForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const formSuccess = document.getElementById('formSuccess');
+        
+        // Input fields
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const contactInput = document.getElementById('contact');
+        const ageInput = document.getElementById('age');
+        const designationInput = document.getElementById('designation');
+        const dobInput = document.getElementById('dob');
+        const filesInput = document.getElementById('files');
+        
+        // Error elements
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const contactError = document.getElementById('contactError');
+        const ageError = document.getElementById('ageError');
+        const designationError = document.getElementById('designationError');
+        const dobError = document.getElementById('dobError');
+        const filesError = document.getElementById('filesError');
+        
+        // File info display
+        const fileInfo = document.getElementById('fileInfo');
+        
+        // Validation functions
+        function validateName(name) {
+            return name.trim().length >= 2;
+        }
+        
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function validateContact(contact) {
+            const contactRegex = /^\d{10}$/;
+            return contactRegex.test(contact);
+        }
+        
+        function validateAge(age) {
+            const numAge = parseInt(age);
+            return numAge >= 18 && numAge <= 65;
+        }
+        
+        function validateDesignation(designation) {
+            return designation !== '';
+        }
+        
+        function validateDOB(dob) {
+            if (!dob) return false;
+            const selectedDate = new Date(dob);
+            const today = new Date();
+            const age = today.getFullYear() - selectedDate.getFullYear();
+            return age >= 18 && age <= 65;
+        }
+        
+        function validateFiles(files) {
+            return files.length > 0;
+        }
+        
+        // Show/hide error messages
+        function showError(errorElement) {
+            errorElement.style.display = 'block';
+        }
+        
+        function hideError(errorElement) {
+            errorElement.style.display = 'none';
+        }
+        
+        // Real-time validation
+        nameInput.addEventListener('input', function() {
+            if (validateName(this.value)) {
+                hideError(nameError);
+                this.style.borderColor = '#28a745';
+            } else {
+                showError(nameError);
+                this.style.borderColor = '#dc3545';
+            }
+        });
+        
+        emailInput.addEventListener('input', function() {
+            if (validateEmail(this.value)) {
+                hideError(emailError);
+                this.style.borderColor = '#28a745';
+            } else {
+                showError(emailError);
+                this.style.borderColor = '#dc3545';
+            }
+        });
+        
+        contactInput.addEventListener('input', function() {
+            if (validateContact(this.value)) {
+                hideError(contactError);
+                this.style.borderColor = '#28a745';
+            } else {
+                showError(contactError);
+                this.style.borderColor = '#dc3545';
+            }
+        });
+        
+        ageInput.addEventListener('input', function() {
+            if (validateAge(this.value)) {
+                hideError(ageError);
+                this.style.borderColor = '#28a745';
+            } else {
+                showError(ageError);
+                this.style.borderColor = '#dc3545';
+            }
+        });
+        
+        designationInput.addEventListener('change', function() {
+            if (validateDesignation(this.value)) {
+                hideError(designationError);
+                this.style.borderColor = '#28a745';
+            } else {
+                showError(designationError);
+                this.style.borderColor = '#dc3545';
+            }
+        });
+        
+        dobInput.addEventListener('change', function() {
+            if (validateDOB(this.value)) {
+                hideError(dobError);
+                this.style.borderColor = '#28a745';
+            } else {
+                showError(dobError);
+                this.style.borderColor = '#dc3545';
+            }
+        });
+        
+        filesInput.addEventListener('change', function() {
+            if (validateFiles(this.files)) {
+                hideError(filesError);
+                this.style.borderColor = '#28a745';
+                
+                // Display file information
+                const fileNames = Array.from(this.files).map(file => file.name).join(', ');
+                fileInfo.textContent = `Selected files: ${fileNames}`;
+                fileInfo.style.color = '#28a745';
+            } else {
+                showError(filesError);
+                this.style.borderColor = '#dc3545';
+                fileInfo.textContent = 'No files selected';
+                fileInfo.style.color = '#666';
+            }
+        });
+        
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate all fields
+            const isNameValid = validateName(nameInput.value);
+            const isEmailValid = validateEmail(emailInput.value);
+            const isContactValid = validateContact(contactInput.value);
+            const isAgeValid = validateAge(ageInput.value);
+            const isDesignationValid = validateDesignation(designationInput.value);
+            const isDOBValid = validateDOB(dobInput.value);
+            const isFilesValid = validateFiles(filesInput.files);
+            
+            // Show/hide errors based on validation
+            if (!isNameValid) showError(nameError);
+            if (!isEmailValid) showError(emailError);
+            if (!isContactValid) showError(contactError);
+            if (!isAgeValid) showError(ageError);
+            if (!isDesignationValid) showError(designationError);
+            if (!isDOBValid) showError(dobError);
+            if (!isFilesValid) showError(filesError);
+            
+            // If all validations pass
+            if (isNameValid && isEmailValid && isContactValid && isAgeValid && 
+                isDesignationValid && isDOBValid && isFilesValid) {
+                
+                // Collect form data
+                const formData = {
+                    name: nameInput.value,
+                    email: emailInput.value,
+                    contact: contactInput.value,
+                    age: ageInput.value,
+                    designation: designationInput.value,
+                    dob: dobInput.value,
+                    files: Array.from(filesInput.files).map(file => file.name)
+                };
+                
+                // Display success message
+                formSuccess.textContent = 'Form submitted successfully!';
+                formSuccess.style.display = 'block';
+                
+                // Log form data to console
+                console.log('Form Data:', formData);
+                
+                // Reset form after 3 seconds
+                setTimeout(() => {
+                    form.reset();
+                    formSuccess.style.display = 'none';
+                    // Reset border colors
+                    [nameInput, emailInput, contactInput, ageInput, designationInput, dobInput, filesInput].forEach(input => {
+                        input.style.borderColor = '#ddd';
+                    });
+                    fileInfo.textContent = 'No files selected';
+                    fileInfo.style.color = '#666';
+                }, 3000);
+            }
+        });
+        
+        // Set max date for DOB (18 years ago)
+        const today = new Date();
+        const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+        dobInput.max = maxDate.toISOString().split('T')[0];
+        
+        // Set min date for DOB (65 years ago)
+        const minDate = new Date(today.getFullYear() - 65, today.getMonth(), today.getDate());
+        dobInput.min = minDate.toISOString().split('T')[0];
+    </script>
+</body>
+</html>
